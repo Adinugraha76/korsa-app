@@ -251,7 +251,7 @@ class _PayrollReportPageState extends State<PayrollReportPage> {
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.14),
+                          color: Colors.white.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(18),
                         ),
                         child: const Icon(
@@ -321,7 +321,7 @@ class _PayrollReportPageState extends State<PayrollReportPage> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<int>(
-                          value: selectedMonth,
+                          initialValue: selectedMonth,
                           decoration: const InputDecoration(
                             labelText: 'Bulan',
                             border: OutlineInputBorder(),
@@ -473,7 +473,7 @@ class _PayrollReportPageState extends State<PayrollReportPage> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(icon, color: color),

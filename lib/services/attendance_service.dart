@@ -141,7 +141,10 @@ class AttendanceService {
         .eq('attendance_date', todayDate)
         .maybeSingle();
 
-    if (existing != null && existing['check_in_time'] != null) return;
+    if (existing != null && existing['check_in_time'] != null) {
+      debugPrint('Check-in sudah ada, skip: user=${user.id} date=$todayDate');
+      return;
+    }
 
     final payload = <String, dynamic>{
       'user_id': user.id,
@@ -159,16 +162,28 @@ class AttendanceService {
     };
 
     if (existing == null) {
-      await _supabase.from('attendance_logs').insert({
-        ...payload,
-        'created_at': now.toIso8601String(),
-      });
+      try {
+        await _supabase.from('attendance_logs').insert({
+          ...payload,
+          'created_at': now.toIso8601String(),
+        });
+        debugPrint('Check-in insert success: user=${user.id} date=$todayDate source=${isAuto ? "auto" : "manual"}');
+      } on PostgrestException catch (e) {
+        if (e.code == '23505') {
+          // Race condition: isolate lain sudah insert lebih dulu.
+          // Unique constraint (user_id, attendance_date) menangkap duplikat.
+          debugPrint('Duplicate attendance prevented for user: ${user.id} date=$todayDate');
+          return;
+        }
+        rethrow;
+      }
     } else {
       await _supabase
           .from('attendance_logs')
           .update(payload)
           .eq('user_id', user.id)
           .eq('attendance_date', todayDate);
+      debugPrint('Check-in update success: user=${user.id} date=$todayDate');
     }
 
     // Fire-and-forget: notifikasi tidak boleh gagalkan proses utama
@@ -270,7 +285,10 @@ class AttendanceService {
         .maybeSingle();
 
     if (existing == null) throw Exception('Data check-in hari ini belum ada');
-    if (existing['check_out_time'] != null) return;
+    if (existing['check_out_time'] != null) {
+      debugPrint('Check-out sudah ada, skip: user=${user.id} date=$todayDate');
+      return;
+    }
 
     if (existing['status'] == 'on_break') throw Exception('ON_BREAK');
 
@@ -299,6 +317,8 @@ class AttendanceService {
         })
         .eq('user_id', user.id)
         .eq('attendance_date', todayDate);
+
+    debugPrint('Check-out success: user=${user.id} date=$todayDate overtime=${overtimeMinutes}m points=$workPoints source=${isAuto ? "auto" : "manual"}');
 
     _postCheckOutNotifications(user.id, overtimeMinutes);
   }

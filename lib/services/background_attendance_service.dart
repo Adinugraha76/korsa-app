@@ -10,8 +10,15 @@ class BackgroundAttendanceService {
       BackgroundAttendanceService._();
 
   final AttendanceService _attendanceService = AttendanceService();
+  bool _isRunning = false;
 
   Future<void> executeBackgroundCheck() async {
+    if (_isRunning) {
+      debugPrint('Background cycle skipped because previous cycle still running.');
+      return;
+    }
+    _isRunning = true;
+    debugPrint('Background cycle started');
     try {
       final office = await _attendanceService.getOfficeLocation();
       if (office == null) {
@@ -86,10 +93,13 @@ class BackgroundAttendanceService {
       }
 
       debugPrint(
-        'Background check selesai. Jarak: ${distance.toStringAsFixed(2)} meter',
+        'Background cycle finished. Jarak: ${distance.toStringAsFixed(2)} meter',
       );
-    } catch (e) {
-      debugPrint('Background check error: $e');
+    } catch (e, st) {
+      debugPrint('Background Error: $e');
+      debugPrintStack(stackTrace: st);
+    } finally {
+      _isRunning = false;
     }
   }
 }

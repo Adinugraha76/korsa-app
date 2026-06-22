@@ -109,7 +109,7 @@ class _EmployeeHomeTabState extends State<EmployeeHomeTab> {
                           borderRadius: BorderRadius.circular(28),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.blue.withOpacity(0.18),
+                              color: Colors.blue.withValues(alpha: 0.18),
                               blurRadius: 24,
                               offset: const Offset(0, 12),
                             ),
@@ -121,7 +121,7 @@ class _EmployeeHomeTabState extends State<EmployeeHomeTab> {
                               width: 60,
                               height: 60,
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.14),
+                                color: Colors.white.withValues(alpha: 0.14),
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               child: const Icon(
@@ -266,7 +266,7 @@ class _EmployeeHomeTabState extends State<EmployeeHomeTab> {
         border: Border.all(color: Colors.grey.shade200),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 14,
             offset: const Offset(0, 8),
           ),
@@ -278,7 +278,7 @@ class _EmployeeHomeTabState extends State<EmployeeHomeTab> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(icon, color: color),
@@ -326,7 +326,7 @@ class _EmployeeHomeTabState extends State<EmployeeHomeTab> {
           border: Border.all(color: Colors.grey.shade200),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 14,
               offset: const Offset(0, 8),
             ),
@@ -338,7 +338,7 @@ class _EmployeeHomeTabState extends State<EmployeeHomeTab> {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.12),
+                color: color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(icon, color: color, size: 30),

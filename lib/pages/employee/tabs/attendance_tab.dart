@@ -48,6 +48,7 @@ class _AttendanceTabState extends State<AttendanceTab> {
   // ── History ──────────────────────────────────────────────────────────────────
   final List<Map<String, String>> attendanceHistory = [];
   bool isLoadingHistory = false;
+  bool _isRunningCheck = false;
 
   @override
   void initState() {
@@ -171,6 +172,11 @@ class _AttendanceTabState extends State<AttendanceTab> {
   // ── Office radius check ──────────────────────────────────────────────────────
 
   Future<void> checkOfficeRadius() async {
+    if (_isRunningCheck) {
+      debugPrint('Timer skipped — previous location check still in progress.');
+      return;
+    }
+    _isRunningCheck = true;
     try {
       final office = await attendanceService.getOfficeLocation();
       if (office == null) throw Exception('Data lokasi kantor belum ada');
@@ -199,7 +205,9 @@ class _AttendanceTabState extends State<AttendanceTab> {
       });
       // ──────────────────────────────────────────────────────────────────────────
 
+      debugPrint('GPS request started');
       final position = await attendanceService.getStablePosition();
+      debugPrint('GPS request finished');
       if (position == null) {
         if (!mounted) return;
         setState(() => locationStatus = 'GPS belum stabil, coba tunggu sebentar');
@@ -261,6 +269,8 @@ class _AttendanceTabState extends State<AttendanceTab> {
     } catch (e) {
       if (!mounted) return;
       _showMessage(ErrorHandler.getMessage(e), Colors.red);
+    } finally {
+      _isRunningCheck = false;
     }
   }
 

@@ -159,6 +159,7 @@ class _LeaveTabState extends State<LeaveTab> {
 
       await _loadData();
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Pengajuan cuti berhasil dikirim'),
@@ -258,7 +259,7 @@ class _LeaveTabState extends State<LeaveTab> {
                               width: 60,
                               height: 60,
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.15),
+                                color: Colors.white.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               child: const Icon(
@@ -494,7 +495,7 @@ class _LeaveTabState extends State<LeaveTab> {
                                     leading: CircleAvatar(
                                       backgroundColor: _statusColor(
                                         status,
-                                      ).withOpacity(0.12),
+                                      ).withValues(alpha: 0.12),
                                       child: Icon(
                                         Icons.description_rounded,
                                         color: _statusColor(status),
@@ -550,7 +551,7 @@ class _LeaveTabState extends State<LeaveTab> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(icon, color: color),

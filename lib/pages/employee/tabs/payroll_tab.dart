@@ -78,7 +78,7 @@ class _PayrollTabState extends State<PayrollTab> {
         border: Border.all(color: Colors.grey.shade200),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 14,
             offset: const Offset(0, 8),
           ),
@@ -90,7 +90,7 @@ class _PayrollTabState extends State<PayrollTab> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Icon(Icons.payments_rounded, color: color),
@@ -222,7 +222,7 @@ class _PayrollTabState extends State<PayrollTab> {
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.blue.withOpacity(0.18),
+                        color: Colors.blue.withValues(alpha: 0.18),
                         blurRadius: 24,
                         offset: const Offset(0, 12),
                       ),

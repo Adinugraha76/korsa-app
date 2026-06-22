@@ -200,6 +200,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
       if (!mounted) return;
       await _loadEmployees();
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Data karyawan berhasil diperbarui'),
@@ -404,7 +405,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
                   )
                 : ListView.separated(
                     itemCount: employees.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final employee = employees[index];
                       final role = employee['role'] as String?;
@@ -424,7 +425,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
                             border: Border.all(color: Colors.grey.shade200),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.04),
+                                color: Colors.black.withValues(alpha: 0.04),
                                 blurRadius: 14,
                                 offset: const Offset(0, 8),
                               ),
@@ -434,7 +435,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
                             children: [
                               CircleAvatar(
                                 radius: 26,
-                                backgroundColor: roleColor.withOpacity(0.12),
+                                backgroundColor: roleColor.withValues(alpha: 0.12),
                                 child: Icon(
                                   Icons.person_rounded,
                                   color: roleColor,
@@ -479,7 +480,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
                                       vertical: 6,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.teal.withOpacity(0.12),
+                                      color: Colors.teal.withValues(alpha: 0.12),
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(

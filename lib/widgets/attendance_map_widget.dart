@@ -36,7 +36,8 @@ class AttendanceMapWidget extends StatefulWidget {
   State<AttendanceMapWidget> createState() => _AttendanceMapWidgetState();
 }
 
-class _AttendanceMapWidgetState extends State<AttendanceMapWidget> {
+class _AttendanceMapWidgetState extends State<AttendanceMapWidget>
+    with WidgetsBindingObserver {
   // ── Map controller ───────────────────────────────────────────────────────────
   GoogleMapController? _mapController;
 
@@ -50,6 +51,7 @@ class _AttendanceMapWidgetState extends State<AttendanceMapWidget> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _startPositionStream();
   }
 
@@ -72,9 +74,24 @@ class _AttendanceMapWidgetState extends State<AttendanceMapWidget> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _positionSub?.cancel();
     _mapController?.dispose();
+    debugPrint('Location listener disposed');
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _positionSub?.pause();
+      debugPrint('Map GPS stream paused (app backgrounded)');
+    } else if (state == AppLifecycleState.resumed) {
+      if (_positionSub?.isPaused ?? false) {
+        _positionSub?.resume();
+        debugPrint('Map GPS stream resumed');
+      }
+    }
   }
 
   // ── GPS stream — HANYA untuk marker user di peta ────────────────────────────
@@ -83,8 +100,8 @@ class _AttendanceMapWidgetState extends State<AttendanceMapWidget> {
     try {
       _positionSub = Geolocator.getPositionStream(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 5,
+          accuracy: LocationAccuracy.medium,
+          distanceFilter: 15,
         ),
       ).listen(
         (pos) {
@@ -95,9 +112,13 @@ class _AttendanceMapWidgetState extends State<AttendanceMapWidget> {
             _fitAll();
           }
         },
-        onError: (_) {},
+        onError: (e) {
+          debugPrint('Map GPS stream error: $e');
+        },
       );
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('Map GPS stream start error: $e');
+    }
   }
 
   // ── Camera helpers ───────────────────────────────────────────────────────────

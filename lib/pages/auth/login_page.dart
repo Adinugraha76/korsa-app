@@ -97,12 +97,12 @@ class _LoginPageState extends State<LoginPage> {
               Positioned(
                 top: -40,
                 right: -20,
-                child: _buildCircle(120, Colors.white.withOpacity(0.08)),
+                child: _buildCircle(120, Colors.white.withValues(alpha: 0.08)),
               ),
               Positioned(
                 bottom: -30,
                 left: -30,
-                child: _buildCircle(140, Colors.blueAccent.withOpacity(0.12)),
+                child: _buildCircle(140, Colors.blueAccent.withValues(alpha: 0.12)),
               ),
               Center(
                 child: SingleChildScrollView(
@@ -116,10 +116,10 @@ class _LoginPageState extends State<LoginPage> {
                           width: 92,
                           height: 92,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.12),
+                            color: Colors.white.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(28),
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.15),
+                              color: Colors.white.withValues(alpha: 0.15),
                             ),
                           ),
                           child: const Icon(
@@ -158,7 +158,7 @@ class _LoginPageState extends State<LoginPage> {
                             borderRadius: BorderRadius.circular(28),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.18),
+                                color: Colors.black.withValues(alpha: 0.18),
                                 blurRadius: 24,
                                 offset: const Offset(0, 14),
                               ),
@@ -332,7 +332,7 @@ class _LoginPageState extends State<LoginPage> {
                         Text(
                           'KORSA v1.0',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withValues(alpha: 0.7),
                             fontSize: 12,
                           ),
                         ),

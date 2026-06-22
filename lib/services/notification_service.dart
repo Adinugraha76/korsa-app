@@ -20,6 +20,16 @@ class NotificationService {
     await androidPlugin?.requestNotificationsPermission();
   }
 
+  /// Inisialisasi minimal untuk background isolate.
+  /// Tidak memanggil requestNotificationsPermission karena tidak ada UI context.
+  Future<void> initBackground() async {
+    try {
+      const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const initSettings = InitializationSettings(android: androidInit);
+      await _plugin.initialize(settings: initSettings);
+    } catch (_) {}
+  }
+
   // ── Core show + save ────────────────────────────────────────────────────────
 
   Future<void> _show({

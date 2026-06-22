@@ -7,6 +7,12 @@
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.CAMERA" />
 <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+<!-- Dibutuhkan oleh Supabase di background isolate -->
+<uses-permission android:name="android.permission.INTERNET"/>
+<!-- Dibutuhkan agar CPU tidak sleep saat background service berjalan -->
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<!-- Dibutuhkan agar BootReceiver dapat menerima intent setelah HP restart -->
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="korsa_app"
         android:name="${applicationName}"
@@ -48,6 +54,15 @@
     android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
     android:foregroundServiceType="location"
     android:exported="false" />
+<receiver
+    android:name="com.pravera.flutter_foreground_task.receiver.BootReceiver"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+        <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+    </intent-filter>
+</receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
